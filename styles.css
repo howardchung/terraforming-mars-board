@@ -1328,31 +1328,322 @@ button:disabled {
 }
 
 @media (max-width: 700px) {
+  .hide-xs {
+    display: none;
+  }
+
+  .app-shell.view-board {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Compact single-row top bar */
   .top-bar {
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
+  }
+
+  .brand-emblem {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .brand-emblem svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-text {
+    gap: 4px;
+  }
+
+  .brand-text h1 {
+    display: none;
+  }
+
+  .gen-pill {
+    padding: 3px 7px;
+    font-size: 0.72rem;
   }
 
   .top-controls {
-    width: 100%;
-    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .energy-toggle-pill {
+    height: 32px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 0.74rem;
+    border-radius: 8px;
+  }
+
+  .energy-pill-state {
+    font-size: 0.66rem;
+    padding: 1px 4px;
   }
 
   .btn-advance-gen {
-    flex: 1;
-    justify-content: center;
+    height: 32px;
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 0.78rem;
+    border-radius: 8px;
   }
 
+  .next-gen-num {
+    font-size: 0.7rem;
+    padding: 1px 5px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  /* Compact player switcher */
+  .player-strip {
+    padding: 4px 8px;
+  }
+
+  .player-tabs-scroll {
+    gap: 5px;
+  }
+
+  .player-tab,
+  .add-player-tab {
+    height: 28px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 0.76rem;
+    border-radius: 8px;
+  }
+
+  .player-tab-tr {
+    font-size: 0.68rem;
+    padding: 1px 4px;
+  }
+
+  /* Fit board cleanly into remaining viewport height */
+  .app-shell.view-board .main-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: 6px 8px 8px;
+  }
+
+  .app-shell.view-board .player-board {
+    flex: 1;
+    min-height: 0;
+    gap: 6px;
+  }
+
+  /* Compact horizontal Player + TR header */
   .player-hero-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 12px;
+    border-left-width: 4px;
+    flex-shrink: 0;
+  }
+
+  .player-name-row {
+    gap: 6px;
+  }
+
+  .player-dot.large {
+    width: 10px;
+    height: 10px;
+  }
+
+  .player-name-row h2 {
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .edit-player-btn {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+  }
+
+  .edit-player-btn span {
+    display: none;
+  }
+
+  .player-corp-line {
+    margin: 1px 0 5px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+  }
+
+  .quick-actions-row {
+    gap: 4px;
+  }
+
+  .quick-action-btn {
+    padding: 3px 6px;
+    font-size: 0.68rem;
+    border-radius: 6px;
   }
 
   .tr-panel {
-    width: 100%;
+    min-width: 0;
+    padding: 5px 8px;
+    gap: 3px;
+    border-radius: 10px;
   }
 
+  .tr-label-row {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    gap: 4px;
+  }
+
+  .tr-label-row svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .tr-stepper {
+    gap: 5px;
+  }
+
+  .step-tr {
+    width: 32px;
+    height: 30px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+  }
+
+  .tr-value {
+    min-width: 38px;
+    font-size: 1.3rem;
+    padding: 1px 2px;
+  }
+
+  .tr-income-note {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* 2x3 Resource Grid filling remaining viewport with zero scroll */
   .resources-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .resource-card {
+    padding: 6px 7px;
+    gap: 4px;
+    border-radius: 12px;
+    border-top-width: 2.5px;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .resource-title-group {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .resource-icon-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .resource-icon-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .resource-name {
+    font-size: 0.8rem;
+    line-height: 1.1;
+  }
+
+  .resource-subtag {
+    margin-top: 1px;
+    font-size: 0.62rem;
+    line-height: 1.1;
+  }
+
+  .resource-stock-zone {
+    padding: 4px 3px;
+    border-radius: 9px;
+  }
+
+  .resource-stock-zone .zone-label {
+    display: none;
+  }
+
+  .stepper-row {
+    grid-template-columns: 25px 28px minmax(26px, 1fr) 28px 25px;
+    gap: 2px;
+  }
+
+  .step-primary {
+    height: 32px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+  }
+
+  .step-secondary {
+    height: 28px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+  }
+
+  .stock-value {
+    font-size: 1.32rem;
+    padding: 2px 1px;
+  }
+
+  .resource-prod-zone {
+    padding: 4px 6px;
+    gap: 4px;
+    border-radius: 9px;
+  }
+
+  .prod-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .prod-stepper {
+    gap: 4px;
+  }
+
+  .step-prod {
+    width: 28px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+
+  .prod-value {
+    min-width: 30px;
+    font-size: 0.98rem;
+    padding: 1px 2px;
+  }
+
+  .editable-number-input {
+    max-width: 54px;
+    font-size: 1rem;
+    padding: 2px;
   }
 
   .gen-preview-grid {
@@ -1361,5 +1652,38 @@ button:disabled {
 
   .field-row-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 640px) {
+  .player-corp-line,
+  .tr-income-note {
+    display: none;
+  }
+
+  .player-hero-card {
+    padding: 5px 8px;
+  }
+
+  .resource-card {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .step-primary {
+    height: 28px;
+  }
+
+  .step-secondary {
+    height: 24px;
+  }
+
+  .stock-value {
+    font-size: 1.18rem;
+  }
+
+  .step-prod {
+    height: 23px;
+    width: 26px;
   }
 }

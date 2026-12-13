@@ -360,7 +360,7 @@ function renderActiveBoard(activePlayer) {
               data-action="convert-heat"
               ${activePlayer.resources.heat.stock < 8 ? 'disabled' : ''}
               title="Spend 8 Heat to raise Temperature (+1 TR)"
-            >🔥 8 Heat → +1 TR</button>
+            >🔥 8<span class="hide-xs"> Heat</span> → +1 TR</button>
 
             <button
               type="button"
@@ -368,7 +368,7 @@ function renderActiveBoard(activePlayer) {
               data-action="convert-plants"
               ${activePlayer.resources.plants.stock < 8 ? 'disabled' : ''}
               title="Spend 8 Plants to place a Greenery (+1 TR)"
-            >🌿 8 Plants → Greenery (+1 TR)</button>
+            >🌿 8<span class="hide-xs"> Plants</span> → <span class="hide-xs">Greenery (</span>+1 TR<span class="hide-xs">)</span></button>
           </div>
         </div>
 
@@ -774,7 +774,7 @@ function render() {
   }
 
   root.innerHTML = `
-    <div class="app-shell">
+    <div class="app-shell view-${viewMode}">
       <header class="top-bar">
         <div class="brand-group">
           <span class="brand-emblem">${marsGlobeSvg(24)}</span>
