@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tm-board-cache-v4';
+const CACHE_NAME = 'tm-board-cache-v5';
 const APP_SHELL = [
   './',
   './index.html',

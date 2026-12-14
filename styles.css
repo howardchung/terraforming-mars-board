@@ -1585,79 +1585,83 @@ button:disabled {
   }
 
   .resource-stock-zone {
-    flex: 1.35;
+    flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     justify-content: center;
-    padding: 6px 5px;
+    padding: 5px 4px;
     border-radius: 10px;
   }
 
   .resource-stock-zone .zone-label {
-    display: none;
+    display: block;
+    text-align: center;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
   }
 
   .stepper-row {
-    flex: 1;
-    max-height: 64px;
     grid-template-columns: 27px 31px minmax(28px, 1fr) 31px 27px;
-    align-items: stretch;
+    align-items: center;
+    justify-items: center;
     gap: 3px;
   }
 
   .step-primary {
-    height: 100%;
-    min-height: 36px;
+    width: 31px;
+    height: 31px;
     border-radius: 8px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
   }
 
   .step-secondary {
-    height: 100%;
-    min-height: 32px;
+    width: 27px;
+    height: 27px;
     border-radius: 7px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .stock-value {
-    display: grid;
-    place-items: center;
-    font-size: 1.7rem;
+    font-size: 1.55rem;
     padding: 0 2px;
   }
 
   .resource-prod-zone {
-    flex: 0.8;
-    min-height: 38px;
-    max-height: 54px;
-    padding: 5px 8px;
-    gap: 6px;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px;
+    gap: 4px;
     border-radius: 10px;
   }
 
   .prod-label {
-    font-size: 0.63rem;
-    letter-spacing: 0.08em;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-align: center;
   }
 
   .prod-stepper {
-    height: 100%;
+    width: 100%;
+    justify-content: center;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
   }
 
   .step-prod {
-    width: 34px;
-    height: 100%;
-    min-height: 28px;
-    max-height: 38px;
-    border-radius: 7px;
-    font-size: 1.1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1.05rem;
   }
 
   .prod-value {
-    min-width: 34px;
+    min-width: 36px;
     font-size: 1.18rem;
     padding: 2px;
   }
@@ -1679,7 +1683,8 @@ button:disabled {
 
 @media (max-width: 700px) and (max-height: 640px) {
   .player-corp-line,
-  .tr-income-note {
+  .tr-income-note,
+  .resource-stock-zone .zone-label {
     display: none;
   }
 
@@ -1692,24 +1697,26 @@ button:disabled {
     gap: 4px;
   }
 
+  .stepper-row {
+    grid-template-columns: 24px 27px minmax(24px, 1fr) 27px 24px;
+  }
+
   .step-primary {
-    min-height: 28px;
+    width: 27px;
+    height: 27px;
   }
 
   .step-secondary {
-    min-height: 24px;
+    width: 24px;
+    height: 24px;
   }
 
   .stock-value {
-    font-size: 1.28rem;
-  }
-
-  .resource-prod-zone {
-    min-height: 30px;
+    font-size: 1.25rem;
   }
 
   .step-prod {
-    min-height: 24px;
-    width: 28px;
+    width: 26px;
+    height: 26px;
   }
 }
