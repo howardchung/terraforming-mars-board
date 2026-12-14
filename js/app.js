@@ -133,11 +133,25 @@ function renderResourceCard(meta, values, activePlayer) {
   const mcIncome = isMC ? activePlayer.tr + values.production : null;
 
   let subtagHtml = '';
+  let headerRightHtml = '';
   if (isEnergy) {
     const on = state.settings.convertEnergyToHeat;
     subtagHtml = `<span class="resource-subtag ${on ? 'tag-on' : 'tag-off'}">${
-      on ? '→ Heat on Gen' : 'Kept on Gen'
+      on ? 'Converts to Heat' : 'Kept on Gen'
     }</span>`;
+    headerRightHtml = `
+      <button
+        type="button"
+        role="switch"
+        aria-checked="${on}"
+        class="energy-card-toggle ${on ? 'is-on' : 'is-off'}"
+        data-action="toggle-energy"
+        title="Toggle Energy to Heat conversion when advancing generation"
+      >
+        <span class="energy-card-toggle-label">→🔥</span>
+        <span class="energy-card-toggle-state">${on ? 'ON' : 'OFF'}</span>
+      </button>
+    `;
   } else if (isMC) {
     subtagHtml = `<span class="resource-subtag tag-income">Gen Income: ${
       mcIncome >= 0 ? `+${mcIncome}` : mcIncome
@@ -163,6 +177,7 @@ function renderResourceCard(meta, values, activePlayer) {
             ${subtagHtml}
           </div>
         </div>
+        ${headerRightHtml}
       </header>
 
       <div class="resource-stock-zone">
@@ -744,7 +759,6 @@ function renderDrawer() {
 
 function render() {
   const activePlayer = getActivePlayer();
-  const energyOn = state.settings.convertEnergyToHeat;
 
   let mainHtml = '';
   if (state.players.length === 0) {
@@ -785,17 +799,6 @@ function render() {
         </div>
 
         <div class="top-controls">
-          <button
-            type="button"
-            class="energy-toggle-pill ${energyOn ? 'is-on' : 'is-off'}"
-            data-action="toggle-energy"
-            aria-pressed="${energyOn}"
-            title="Toggle Energy to Heat conversion when advancing generation"
-          >
-            <span class="energy-pill-icons">⚡→🔥</span>
-            <span class="energy-pill-state">${energyOn ? 'ON' : 'OFF'}</span>
-          </button>
-
           <button
             type="button"
             class="btn-advance-gen"
