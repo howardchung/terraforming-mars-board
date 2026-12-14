@@ -1540,50 +1540,58 @@ button:disabled {
   .resources-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 7px;
     flex: 1;
     min-height: 0;
   }
 
   .resource-card {
-    padding: 6px 7px;
-    gap: 4px;
-    border-radius: 12px;
-    border-top-width: 2.5px;
-    justify-content: space-between;
+    padding: 8px;
+    gap: 6px;
+    border-radius: 13px;
+    border-top-width: 3px;
     min-height: 0;
   }
 
+  .resource-card-header {
+    flex-shrink: 0;
+  }
+
   .resource-title-group {
-    gap: 6px;
+    gap: 7px;
     min-width: 0;
   }
 
   .resource-icon-badge {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
   }
 
   .resource-icon-badge svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   .resource-name {
-    font-size: 0.8rem;
-    line-height: 1.1;
+    font-size: 0.88rem;
+    line-height: 1.15;
   }
 
   .resource-subtag {
     margin-top: 1px;
-    font-size: 0.62rem;
+    font-size: 0.67rem;
     line-height: 1.1;
   }
 
   .resource-stock-zone {
-    padding: 4px 3px;
-    border-radius: 9px;
+    flex: 1.35;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 5px;
+    border-radius: 10px;
   }
 
   .resource-stock-zone .zone-label {
@@ -1591,58 +1599,72 @@ button:disabled {
   }
 
   .stepper-row {
-    grid-template-columns: 25px 28px minmax(26px, 1fr) 28px 25px;
-    gap: 2px;
+    flex: 1;
+    max-height: 64px;
+    grid-template-columns: 27px 31px minmax(28px, 1fr) 31px 27px;
+    align-items: stretch;
+    gap: 3px;
   }
 
   .step-primary {
-    height: 32px;
-    border-radius: 7px;
-    font-size: 0.76rem;
+    height: 100%;
+    min-height: 36px;
+    border-radius: 8px;
+    font-size: 0.85rem;
   }
 
   .step-secondary {
-    height: 28px;
-    border-radius: 6px;
-    font-size: 0.68rem;
+    height: 100%;
+    min-height: 32px;
+    border-radius: 7px;
+    font-size: 0.72rem;
   }
 
   .stock-value {
-    font-size: 1.32rem;
-    padding: 2px 1px;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    padding: 0 2px;
   }
 
   .resource-prod-zone {
-    padding: 4px 6px;
-    gap: 4px;
-    border-radius: 9px;
+    flex: 0.8;
+    min-height: 38px;
+    max-height: 54px;
+    padding: 5px 8px;
+    gap: 6px;
+    border-radius: 10px;
   }
 
   .prod-label {
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
   }
 
   .prod-stepper {
-    gap: 4px;
+    height: 100%;
+    align-items: center;
+    gap: 5px;
   }
 
   .step-prod {
-    width: 28px;
-    height: 26px;
-    border-radius: 6px;
-    font-size: 0.95rem;
+    width: 34px;
+    height: 100%;
+    min-height: 28px;
+    max-height: 38px;
+    border-radius: 7px;
+    font-size: 1.1rem;
   }
 
   .prod-value {
-    min-width: 30px;
-    font-size: 0.98rem;
-    padding: 1px 2px;
+    min-width: 34px;
+    font-size: 1.18rem;
+    padding: 2px;
   }
 
   .editable-number-input {
     max-width: 54px;
-    font-size: 1rem;
+    font-size: 1.1rem;
     padding: 2px;
   }
 
@@ -1666,24 +1688,28 @@ button:disabled {
   }
 
   .resource-card {
-    padding: 4px 6px;
-    gap: 2px;
+    padding: 5px 6px;
+    gap: 4px;
   }
 
   .step-primary {
-    height: 28px;
+    min-height: 28px;
   }
 
   .step-secondary {
-    height: 24px;
+    min-height: 24px;
   }
 
   .stock-value {
-    font-size: 1.18rem;
+    font-size: 1.28rem;
+  }
+
+  .resource-prod-zone {
+    min-height: 30px;
   }
 
   .step-prod {
-    height: 23px;
-    width: 26px;
+    min-height: 24px;
+    width: 28px;
   }
 }
